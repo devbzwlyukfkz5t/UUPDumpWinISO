@@ -9,7 +9,8 @@ env:
 jobs:
   win11_26h2_amd64:
     runs-on: windows-latest
-
+    permissions:
+      contents: write  # Required to create releases and tags
     steps:
     - name: Checkout repository
       uses: actions/checkout@v5
