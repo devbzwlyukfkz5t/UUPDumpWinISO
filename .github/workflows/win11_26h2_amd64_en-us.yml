@@ -4,7 +4,7 @@ on: workflow_dispatch
 
 env:
   Build_VERSION: '26300.10075'
-  FILE_NAME: win11_26300.10075_amd64_en-us
+  FILE_NAME: win11_26h2_26300.10075_amd64_en-us
 
 jobs:
   win11_26h2_amd64:
