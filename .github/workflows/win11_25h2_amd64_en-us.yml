@@ -1,0 +1,46 @@
+name: win11_25h2_amd64
+
+on: workflow_dispatch
+
+env:
+  Build_VERSION: '26200.10075'
+  FILE_NAME: win11_25h2_26200.10075_amd64_en-us
+
+jobs:
+  win11_25h2_amd64:
+    runs-on: windows-latest
+    permissions:
+      contents: write  # Required to create releases and tags
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v5
+
+    - name: UUP dump to WinISO
+      shell: cmd
+      run: |
+        cd ${{env.FILE_NAME}}
+        dir
+        uup_download_windows.cmd
+
+    - name: dir
+      shell: cmd
+      run: |
+        cd ${{env.FILE_NAME}}
+        dir
+
+    - name: Package binaries
+      run: |
+        #ls     #Directory: D:\a\UUPdumpWinISO\UUPdumpWinISO(即仓库目录)
+        7z a -v1950M ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
+
+    - uses: actions/upload-artifact@v7
+      with:
+        name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
+        path: ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z*
+
+    - name: Release
+      uses: softprops/action-gh-release@v3
+      with:
+        tag_name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
+        name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
+        files: ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z*
