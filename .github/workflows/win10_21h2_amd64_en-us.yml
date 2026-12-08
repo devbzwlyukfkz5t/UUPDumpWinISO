@@ -3,7 +3,6 @@ name: win10_21h2_amd64
 on: workflow_dispatch
 
 env:
-  Build_VERSION: '22621.6060'
   FILE_NAME: win10_21h2_amd64_en-us
 
 jobs:
@@ -19,8 +18,11 @@ jobs:
       shell: cmd
       run: |
         cd ${{env.FILE_NAME}}
+        setlocal enabledelayedexpansion
+        for /f "tokens=1,2 delims=_" %%i in ('FINDSTR /C:"title" uup_download_windows.cmd') do set version=%%i
+        echo "Build_VERSION=!version:~6,99!" >> $GITHUB_ENV
+        echo ${{env.Build_VERSION}}
         dir
-        uup_download_windows.cmd
 
     - name: Package binaries
       run: |
