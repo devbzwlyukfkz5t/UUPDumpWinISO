@@ -22,25 +22,11 @@ jobs:
         dir
         uup_download_windows.cmd
 
-    - name: dir
-      shell: cmd
-      run: |
-        cd ${{env.FILE_NAME}}
-        dir
-
     - name: Package binaries
       run: |
-        #ls     #Directory: D:\a\UUPdumpWinISO\UUPdumpWinISO(即仓库目录)
-        7z a -v1950M ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
+        7z a -v1950M ${{env.FILE_NAME}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
 
     - uses: actions/upload-artifact@v7
       with:
-        name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
-        path: ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z*
-
-    - name: Release
-      uses: softprops/action-gh-release@v3
-      with:
-        tag_name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
-        name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
-        files: ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z*
+        name: ${{env.FILE_NAME}}
+        path: ${{env.FILE_NAME}}.7z*
