@@ -20,23 +20,7 @@ jobs:
         cd ${{env.FILE_NAME}}
         setlocal enabledelayedexpansion
         for /f "tokens=1,2 delims=_" %%i in ('FINDSTR /C:"title" uup_download_windows.cmd') do set version=%%i
+        echo !version!
         echo "Build_VERSION=!version:~6,99!" >> $GITHUB_ENV
         echo ${{env.Build_VERSION}}
         dir
-
-    - name: Package binaries
-      run: |
-        #ls     #Directory: D:\a\UUPdumpWinISO\UUPdumpWinISO(即仓库目录)
-        7z a -v1950M ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
-
-    - uses: actions/upload-artifact@v7
-      with:
-        name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
-        path: ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z*
-
-    - name: Release
-      uses: softprops/action-gh-release@v3
-      with:
-        tag_name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
-        name: ${{env.FILE_NAME}}-${{env.Build_VERSION}}
-        files: ${{env.FILE_NAME}}-${{env.Build_VERSION}}.7z*
