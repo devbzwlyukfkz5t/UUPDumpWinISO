@@ -4,7 +4,7 @@ on: workflow_dispatch
 
 env:
   Build_VERSION: '22621.6060'
-  FILE_NAME: win11_22h2_22621.6060_amd64_en-us
+  FILE_NAME: win11_22h2_amd64_en-us
 
 jobs:
   win11_22h2_amd64:
@@ -21,12 +21,6 @@ jobs:
         cd ${{env.FILE_NAME}}
         dir
         uup_download_windows.cmd
-
-    - name: dir
-      shell: cmd
-      run: |
-        cd ${{env.FILE_NAME}}
-        dir
 
     - name: Package binaries
       run: |
