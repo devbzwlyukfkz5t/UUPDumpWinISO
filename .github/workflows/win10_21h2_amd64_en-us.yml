@@ -22,5 +22,5 @@ jobs:
         for /f "tokens=1,2 delims=_" %%i in ('FINDSTR /C:"title" uup_download_windows.cmd') do set version=%%i
         echo !version:~6,99!
         echo "Build_VERSION=!version:~6,99!" >> $GITHUB_ENV
-        echo "${{ env.Build_VERSION }}"
+        echo $env:$Build_VERSION
         dir
