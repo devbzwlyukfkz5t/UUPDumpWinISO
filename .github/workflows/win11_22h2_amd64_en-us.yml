@@ -3,7 +3,6 @@ name: win11_22h2_amd64
 on: workflow_dispatch
 
 env:
-  Build_VERSION: '22621.6060'
   FILE_NAME: win11_22h2_amd64_en-us
 
 jobs:

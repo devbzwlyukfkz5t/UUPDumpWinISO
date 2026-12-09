@@ -3,7 +3,6 @@ name: win10_1809_x86
 on: workflow_dispatch
 
 env:
-  Build_VERSION: '22621.6060'
   FILE_NAME: win10_1809_x86_en-us
 
 jobs:
