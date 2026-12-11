@@ -23,7 +23,7 @@ jobs:
 
     - name: Package binaries
       run: |
-        Get-ChildItem ./${{env.FILE_NAME}} -Filter *.iso -File | ForEach-Object {(Get-FileHash $_.FullName SHA256).Hash.ToLowerInvariant()}
+        Get-ChildItem ./${{env.FILE_NAME}} -Filter *.bat -File | ForEach-Object {(Get-FileHash $_.FullName SHA256).Hash.ToLowerInvariant()}
         7z a -v1950M ${{env.FILE_NAME}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
 
     - uses: actions/upload-artifact@v7
