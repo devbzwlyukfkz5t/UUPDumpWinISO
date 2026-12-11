@@ -19,11 +19,11 @@ jobs:
       run: |
         cd ${{env.FILE_NAME}}
         dir
-
+        uup_download_windows.cmd
 
     - name: Package binaries
       run: |
-        Get-ChildItem ./${{env.FILE_NAME}} -Filter *.sh -File | ForEach-Object { Get-FileHash $_ | Format-List }
+        Get-ChildItem ./${{env.FILE_NAME}} -Filter *.iso -File | ForEach-Object { Get-FileHash $_ | Format-List }
         7z a -v1950M ${{env.FILE_NAME}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
 
     - uses: actions/upload-artifact@v7
