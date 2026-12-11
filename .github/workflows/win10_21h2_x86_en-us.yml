@@ -23,6 +23,7 @@ jobs:
 
     - name: Package binaries
       run: |
+        for /f "usebackq delims=" %%f in ( `dir /b /s ./${{env.FILE_NAME}}/*.iso` ) do ( certutil -hashfile %%f SHA256 | findstr /v "CertUtil" )
         7z a -v1950M ${{env.FILE_NAME}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
 
     - uses: actions/upload-artifact@v7
