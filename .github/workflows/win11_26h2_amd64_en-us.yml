@@ -14,20 +14,9 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v5
 
-    - name: UUP dump to WinISO
-      shell: cmd
+    - name: Check Last Known Build
+      shell: pwsh
       run: |
-        cd ${{env.FILE_NAME}}
-        dir
         $ver = $null; Get-Content "uup_download_windows.cmd" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver = $matches[1]; break } }
         echo $ver
 
-    - name: Package binaries
-      run: |
-        Get-ChildItem ./${{env.FILE_NAME}} -Filter *.iso -File | ForEach-Object { Get-FileHash $_ | Format-List }
-        7z a -v1950M ${{env.FILE_NAME}}.7z ./${{env.FILE_NAME}}/*.iso -mx=9
-
-    - uses: actions/upload-artifact@v7
-      with:
-        name: ${{env.FILE_NAME}}
-        path: ${{env.FILE_NAME}}.7z*
