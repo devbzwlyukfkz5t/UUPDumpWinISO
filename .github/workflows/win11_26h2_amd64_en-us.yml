@@ -14,14 +14,8 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v5
 
-    - name: Check build flags
-      shell: pwsh
+    - name: UUP dump to WinISO
+      shell: cmd
       run: |
         cd ${{env.FILE_NAME}}
-        $flag = Get-Content "uup_build.flag"
-        if ($flag -eq "build") {
-          Write-Host "Build flag is set to 'build'. Proceeding with the build."
-        } else {
-          Write-Host "Unknown build flag: $flag. Exiting the workflow."
-          exit 1
-        }
+        dir
