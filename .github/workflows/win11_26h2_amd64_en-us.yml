@@ -14,9 +14,11 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v5
 
-    - name: Check Last Known Build
+    - name: Check for new versions
       shell: pwsh
       run: |
-        $ver = $null; Get-Content "uup_download_windows.cmd" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver = $matches[1]; break } }
-        echo $ver
-
+        cd ${{env.FILE_NAME}}
+        $ver1 = $null; Get-Content "uup_download_windows.cmd" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver1 = $matches[1]; break }}
+        $ver2 = $null; Get-Content "uup_build.cache" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver2 = $matches[1]; break }}
+        echo $ver1
+        echo $ver2
