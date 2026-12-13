@@ -1,5 +1,5 @@
 #!/bin/bash
-#Generated on 2026-12-07 06:20:16 GMT
+#Generated on 2026-12-13 09:04:12 GMT
 
 # Proxy configuration
 # If you need to configure a proxy to be able to connect to the internet,
@@ -47,7 +47,7 @@ fi
 
 echo ""
 echo "Retrieving aria2 script for the UUP set..."
-aria2c --no-conf --console-log-level=warn --log-level=info --log="aria2_download.log" -o"$tempScript" --allow-overwrite=true --auto-file-renaming=false "https://uupdump.net/get.php?id=bb653e4f-2f06-4aa6-9994-d5c692e24009&pack=en-us&edition=core%3Bprofessional&aria2=2"
+aria2c --no-conf --console-log-level=warn --log-level=info --log="aria2_download.log" -o"$tempScript" --allow-overwrite=true --auto-file-renaming=false "https://uupdump.net/get.php?id=6ca8c4f0-8237-44fb-bbf3-e932989ebd1f&pack=en-us&edition=core%3Bcoren%3Bprofessional%3Bprofessionaln&aria2=2"
 if [ $? != 0 ]; then
   echo "Failed to retrieve aria2 script"
   exit 1
@@ -71,5 +71,5 @@ fi
 echo ""
 if [ -e ./files/convert.sh ]; then
   chmod +x ./files/convert.sh
-  ./files/convert.sh wim "$destDir" 1
+  ./files/convert.sh wim "$destDir" 0
 fi
