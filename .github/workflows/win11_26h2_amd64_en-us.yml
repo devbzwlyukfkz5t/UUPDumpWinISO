@@ -14,11 +14,14 @@ jobs:
     - name: Checkout repository
       uses: actions/checkout@v5
 
-    - name: Check for new versions
+    - name: Check build flags
       shell: pwsh
       run: |
         cd ${{env.FILE_NAME}}
-        $ver1 = $null; Get-Content "uup_download_windows.cmd" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver1 = $matches[1]; break }}
-        $ver2 = $null; Get-Content "uup_build.cache" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver2 = $matches[1]; break }}
-        echo $ver1
-        echo $ver2
+        $flag = Get-Content "uup_build.flag"
+        if ($flag -eq "build") {
+          Write-Host "Build flag is set to 'build'. Proceeding with the build."
+        } else {
+          Write-Host "Unknown build flag: $flag. Exiting the workflow."
+          exit 1
+        }
