@@ -19,7 +19,8 @@ jobs:
       run: |
         cd ${{env.FILE_NAME}}
         dir
-        uup_download_windows.cmd
+        $ver = $null; Get-Content "uup_download_windows.cmd" | ForEach-Object { if ($_ -match 'title\s+(\d+\.\d+)_') { $ver = $matches[1]; break } }
+        echo $ver
 
     - name: Package binaries
       run: |
